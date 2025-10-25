@@ -138,7 +138,7 @@ body {
 }
 
 .btn:last-of-type {
-  background: #e74c3c; /* Red for Google sign-in */
+  background: #1c1b1b; /* Red for Google sign-in */
   margin-top: 10px; /* Space between the two buttons */
   /* Added Flex properties for icon alignment */
   display: flex;
