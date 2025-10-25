@@ -1,0 +1,200 @@
+/* Global Reset and Typography */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* --- Body and Centering --- */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #2c3e50; /* Fallback Dark background */
+  color: #ecf0f1;
+  line-height: 1.6;
+  position: relative; /* Needed to establish context for the fixed background */
+}
+
+/* --- Full-Screen Background Image Styling --- */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Puts the background behind the form wrapper */
+  overflow: hidden;
+}
+
+.background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the entire screen */
+  /* Darken and blur the image to ensure the form text is highly readable */
+  filter: brightness(0.5) blur(3px);
+  display: block;
+}
+
+/* --- Wrapper (Login Card) --- */
+.wrapper {
+  width: 420px;
+  /* Changed to rgba for subtle transparency, letting the background blur show */
+  background: rgba(52, 73, 94, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.15); /* Slightly brighter border */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7); /* Darker shadow for contrast */
+  border-radius: 12px;
+  padding: 40px;
+  transition: all 0.3s ease;
+  z-index: 10; /* Ensure the form stays on top */
+}
+
+/* --- Form Heading --- */
+.wrapper h1 {
+  font-size: 36px;
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* --- Input Box Styling --- */
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 30px 0;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+  background: #4a637a; /* Input background */
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #ecf0f1;
+  padding: 0 45px 0 20px;
+  transition: background 0.3s ease;
+}
+
+.input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input-box i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Remember Password/Forgot Link --- */
+.remember-password {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: -15px 0 15px;
+}
+
+.remember-password label input {
+  accent-color: #3498db; /* Blue checkbox color */
+  margin-right: 5px;
+}
+
+.remember-password a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.remember-password a:hover {
+  color: #5dade2; /* Lighter blue on hover */
+  text-decoration: underline;
+}
+
+/* --- Button Styling --- */
+.btn {
+  width: 100%;
+  height: 45px;
+  background: #3498db; /* Primary blue button */
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 15px;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.btn:last-of-type {
+  background: #e74c3c; /* Red for Google sign-in */
+  margin-top: 10px; /* Space between the two buttons */
+  /* Added Flex properties for icon alignment */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* New style for the icon inside the last button */
+.btn:last-of-type i {
+  margin-right: 8px; /* Space between icon and text */
+  font-size: 18px; /* Slightly larger icon */
+}
+
+.btn:hover {
+  background: #2980b9;
+  transform: translateY(-1px);
+}
+
+.btn:last-of-type:hover {
+  background: #c0392b;
+}
+
+/* --- Register Link --- */
+.register-link {
+  font-size: 14.5px;
+  text-align: center;
+  margin: 20px 0 15px;
+}
+
+.register-link p a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.register-link p a:hover {
+  text-decoration: underline;
+  color: #5dade2;
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 480px) {
+  .wrapper {
+    width: 90%;
+    margin: 20px;
+    padding: 30px 20px;
+  }
+
+  .wrapper h1 {
+    font-size: 30px;
+  }
+
+  .remember-password {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+}
